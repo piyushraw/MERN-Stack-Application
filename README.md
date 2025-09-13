@@ -1,4 +1,4 @@
-# Teeth Report MERN App (Local)
+# OralVis HealthCare MERN Application (Local)
 
 ## Prereqs
 - Node 18+
