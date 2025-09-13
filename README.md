@@ -1,4 +1,4 @@
-# OralVis HealthCare MERN Application (Local)
+# Oral HealthCare MERN Application (Local)
 
 ## Prereqs
 - Node 18+
