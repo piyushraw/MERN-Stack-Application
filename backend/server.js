@@ -8,6 +8,15 @@ const fs = require('fs');
 const app = express();
 const PORT = process.env.PORT || 4000;
 
+// Serve frontend in production
+const clientBuildPath = path.join(__dirname, '..', 'frontend', 'dist');
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(clientBuildPath));
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(clientBuildPath, 'index.html'));
+  });
+}
+
 connectDB(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/teeth_report_app')
   .then(()=> console.log('Mongo connected'))
   .catch(err => console.error(err));

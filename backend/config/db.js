@@ -1,10 +1,8 @@
+// backend/config/db.js (or server.js)
 const mongoose = require('mongoose');
 
-async function connectDB(uri) {
-  return mongoose.connect(uri, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-  });
-}
+const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/teeth_report_app';
 
-module.exports = connectDB;
+mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true })
+  .then(()=> console.log('MongoDB connected'))
+  .catch(err => console.error('MongoDB connect error', err));
